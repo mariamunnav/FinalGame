@@ -10,6 +10,7 @@ public class PlayerControler : MonoBehaviour
     public Vector2 move,mousePos;
     bool jump, isGrounded;
     Rigidbody rb;
+    Animator animator;
     public Vector3 _lookAtPos;
     float directionX, directionZ;
     [SerializeField] float speed = 1f;
@@ -28,6 +29,7 @@ public class PlayerControler : MonoBehaviour
     {
         //rb = GetComponentInChildren<Rigidbody>();
         rb = GetComponent<Rigidbody>();
+        animator = GetComponentInChildren<Animator>();
         _jumpsLeft = _maxJumps;
         
     }
@@ -35,6 +37,8 @@ public class PlayerControler : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        isGrounded = _groundContacts > 0;
+
         if (_groundContacts > 0 && rb.linearVelocity.y <= 0.1f)
         _jumpsLeft = _maxJumps;
         Move();
@@ -44,6 +48,12 @@ public class PlayerControler : MonoBehaviour
         }
         
         LookAtMouse();
+
+        if (animator != null)
+        {
+            animator.SetFloat("Speed", move.magnitude);
+            animator.SetBool("isGrounded", isGrounded);
+        }
     }
     private void Move(){
 
@@ -83,6 +93,11 @@ public class PlayerControler : MonoBehaviour
         v.y = 0;
         rb.linearVelocity = v;
         rb.AddForce(Vector3.up * ThrustForce * Time.fixedDeltaTime);
+
+        if (animator != null)
+        {
+            animator.SetTrigger("jump");
+        }
     }
    
    
@@ -125,6 +140,10 @@ public class PlayerControler : MonoBehaviour
         Vector3 target = new Vector3(_lookAtPos.x, _fireStartPos.position.y, _lookAtPos.z);
         RocketMover newProjectile = Instantiate(_rocketPrefab, _fireStartPos.position, this.transform.rotation).GetComponent<RocketMover>();
         newProjectile.transform.LookAt(target);
+        if (animator != null)
+        {
+            animator.SetTrigger("shoot");
+        }
     }
 
     private void LookAtMouse()
