@@ -57,6 +57,7 @@ public class EnemyNPCNavigator : MonoBehaviour
             _animator.SetFloat("distance", distance);
             _animator.SetBool("hasScreamed", _hasScreamed);
             _animator.SetBool("isGrounded", isGrounded);
+            _animator.SetBool("isScreaming", _isScreaming);
         }
 
         // 1. ESTADO WALK_AWAY: Huye hasta llegar al punto seguro
@@ -76,7 +77,10 @@ public class EnemyNPCNavigator : MonoBehaviour
         // 2. ESTADO INTERACT_PLAYER: Quieto gritando al jugador
         if (_isScreaming)
         {
-            _navMeshAgent.isStopped = true;
+            _navMeshAgent.isStopped = false;
+            _navMeshAgent.stoppingDistance = 1.2f; // <-- Le deja seguir acercándose mientras grita
+            _navMeshAgent.SetDestination(_player.transform.position);
+            
             LookAtPlayerFlat();
             return;
         }
