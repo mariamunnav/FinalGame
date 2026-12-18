@@ -5,7 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerControler : MonoBehaviour
+public class PlayerInputController : MonoBehaviour
 {
     public Vector2 move,mousePos;
     bool jump, isGrounded;
