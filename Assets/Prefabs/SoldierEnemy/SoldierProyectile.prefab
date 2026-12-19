@@ -190,4 +190,5 @@ MonoBehaviour:
   _speed: 15
   _lifeTime: 5
   _damage: 25
-  _isPlayerProjectile: 1
+  _damageToPlayer: 1
+  _isPlayerProjectile: 0

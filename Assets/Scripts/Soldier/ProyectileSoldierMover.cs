@@ -6,7 +6,9 @@ public class ProyectileSoldierMover : MonoBehaviour
     public float _speed=15f;
     [SerializeField] private float _lifeTime=5f;
     [SerializeField] private int _damage=25;
+    [SerializeField] private int _damageToPlayer=1; //Daño al jugador (parte de 3 vidas)
     public bool _isPlayerProjectile=true;
+    private bool _hasHit=false;
 
     void Awake()
     {
@@ -21,6 +23,10 @@ public class ProyectileSoldierMover : MonoBehaviour
     }
     void OnTriggerEnter(Collider other)
     {   
+        if(_hasHit) return;
+        //Ignora otros triggers (como el GroundTrigger de los pies del Player)
+        if(other.isTrigger) return;
+
         //Si el proyectil lo lanza el jugador, no se da a él y hace daño 
         //al enemigo
         if (_isPlayerProjectile)
@@ -32,6 +38,7 @@ public class ProyectileSoldierMover : MonoBehaviour
             {
                 enemy.TakeDamage(_damage);
             }
+            _hasHit=true;
             Destroy(this.gameObject);
         }
         //Si el proyectil lo lanza un enemigo, ignora a los enemigos y hace
@@ -43,8 +50,10 @@ public class ProyectileSoldierMover : MonoBehaviour
             PlayerHealth player=other.GetComponent<PlayerHealth>();
             if (player != null)
             {
-                player.TakeDamage(_damage);
+                player.TakeDamage(_damageToPlayer);
             }
+
+            _hasHit=true;
             Destroy(this.gameObject);
         }
     }
