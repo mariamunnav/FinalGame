@@ -1373,9 +1373,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
       insertIndex: -1
       addedObject: {fileID: 132912707}
-    - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 132912711}
   m_SourcePrefab: {fileID: 100100000, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
 --- !u!4 &132912705 stripped
 Transform:
@@ -1408,20 +1405,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0046937, y: 0.9925892, z: 1.004841}
   m_Center: {x: -0.000000029802322, y: 0.49629453, z: 0.000000059604645}
---- !u!114 &132912711
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 132912706}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba228ae7f4c77b242a12517942fd43a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::constantFloater
-  amplitude: 0.5
-  final_frequency: 1
 --- !u!1001 &143753024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2191,29 +2174,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
       insertIndex: -1
       addedObject: {fileID: 283257225}
-    - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 283257224}
   m_SourcePrefab: {fileID: 100100000, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
 --- !u!1 &283257223 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
   m_PrefabInstance: {fileID: 283257222}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &283257224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 283257223}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba228ae7f4c77b242a12517942fd43a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::constantFloater
-  amplitude: 0.5
-  final_frequency: -1
 --- !u!65 &283257225
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4606,29 +4572,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
       insertIndex: -1
       addedObject: {fileID: 853398217}
-    - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 853398216}
   m_SourcePrefab: {fileID: 100100000, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
 --- !u!1 &853398215 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
   m_PrefabInstance: {fileID: 853398214}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &853398216
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 853398215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba228ae7f4c77b242a12517942fd43a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::constantFloater
-  amplitude: 0.5
-  final_frequency: -1
 --- !u!65 &853398217
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4730,29 +4679,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
       insertIndex: -1
       addedObject: {fileID: 871523077}
-    - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 871523076}
   m_SourcePrefab: {fileID: 100100000, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
 --- !u!1 &871523075 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
   m_PrefabInstance: {fileID: 871523074}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &871523076
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 871523075}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba228ae7f4c77b242a12517942fd43a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::constantFloater
-  amplitude: 0.5
-  final_frequency: -1
 --- !u!65 &871523077
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10192,29 +10124,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2121262680}
-    - targetCorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2121262679}
   m_SourcePrefab: {fileID: 100100000, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
 --- !u!1 &2121262678 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6420057741388242166, guid: a1d0d2fb2569ad744b8ff8e17ea2e385, type: 3}
   m_PrefabInstance: {fileID: 2121262677}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2121262679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2121262678}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ba228ae7f4c77b242a12517942fd43a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::constantFloater
-  amplitude: 0.5
-  final_frequency: 1
 --- !u!65 &2121262680
 BoxCollider:
   m_ObjectHideFlags: 0
