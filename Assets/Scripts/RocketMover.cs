@@ -5,7 +5,7 @@ public class RocketMover : MonoBehaviour
     private Rigidbody _rigidbody;
     public float _speed;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    [SerializeField] bool _fromPlayer; // márcalo solo en el prefab del jugador
+    public bool _fromPlayer; // márcalo solo en el prefab del jugador
     [SerializeField] float _lifeTime = 5f; // segundos hasta que el proyectil se autodestruye
     void Awake()
     {
