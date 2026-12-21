@@ -49,6 +49,7 @@ public class TankEnemy : MonoBehaviour
 
     private static readonly int BaseMapId = Shader.PropertyToID("_BaseMap");
     private static readonly int MainTexId = Shader.PropertyToID("_MainTex");
+    private static bool saliendoDelJuego = false;
 
     private readonly List<Transform> allWheels = new List<Transform>();
     private Material leftTrackMat;
@@ -60,6 +61,12 @@ public class TankEnemy : MonoBehaviour
     private float previousYaw;
     private Vector3 barrelInitialLocalPos;
     private float currentRecoil;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetearEstadoSalida()
+    {
+        saliendoDelJuego = false;
+    }
 
     private void Awake()
     {
@@ -249,10 +256,20 @@ public class TankEnemy : MonoBehaviour
         if (playerObj != null) target = playerObj.transform;
     }
 
+    private void OnApplicationQuit()
+    {
+        saliendoDelJuego = true;
+    }
+
     private void OnDestroy()
     {
         if (leftTrackMat != null) Destroy(leftTrackMat);
         if (rightTrackMat != null) Destroy(rightTrackMat);
+
+        if (Application.isPlaying && !saliendoDelJuego && gameObject.scene.isLoaded)
+        {
+            OleadaTank.RegistrarTanqueEliminado();
+        }
     }
 
     private void OnDrawGizmosSelected()

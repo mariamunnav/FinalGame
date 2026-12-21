@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class RobotBoss : MonoBehaviour
@@ -18,12 +19,20 @@ public class RobotBoss : MonoBehaviour
     [SerializeField] private float aimHeightOffset = 1f;
     [SerializeField] private bool shootWhileWalking = false;
 
+    [Header("Inmunidad hasta derrotar tanques")]
+    [SerializeField] private bool desactivarCollidersHastaOleada = true;
+
     [Header("Parámetros Animator")]
     [SerializeField] private string isWalkingParam = "IsWalking";
     [SerializeField] private string isShootingParam = "IsShooting";
 
     private Animator animator;
     private float nextFireTime;
+    private bool bossActivo = false;
+
+    private readonly List<Collider> robotColliders = new List<Collider>();
+    private Rigidbody robotRigidbody;
+    private bool originalIsKinematic;
 
     private void Awake()
     {
@@ -33,15 +42,55 @@ public class RobotBoss : MonoBehaviour
             Debug.LogError($"[{name}] No tiene componente Animator.", this);
         else if (animator.runtimeAnimatorController == null)
             Debug.LogError($"[{name}] El Animator NO tiene Controller asignado.", this);
+
+        foreach (Collider col in GetComponentsInChildren<Collider>(true))
+        {
+            if (col.enabled)
+                robotColliders.Add(col);
+        }
+
+        robotRigidbody = GetComponent<Rigidbody>();
+        if (robotRigidbody != null)
+            originalIsKinematic = robotRigidbody.isKinematic;
     }
 
     private void Start()
     {
         SetAnimationState(false, false);
+
+        if (desactivarCollidersHastaOleada)
+        {
+            SetCollidersEnabled(false);
+            if (robotRigidbody != null)
+                robotRigidbody.isKinematic = true;
+        }
     }
 
     private void Update()
     {
+        if (!bossActivo)
+        {
+            SetAnimationState(false, false);
+
+            if (OleadaTank.OleadaCompletada)
+            {
+                bossActivo = true;
+
+                if (desactivarCollidersHastaOleada)
+                {
+                    SetCollidersEnabled(true);
+                    if (robotRigidbody != null)
+                        robotRigidbody.isKinematic = originalIsKinematic;
+                }
+
+                Debug.Log($"[{name}] Oleada derrotada. Boss activado y ya recibe daño.", this);
+            }
+            else
+            {
+                return;
+            }
+        }
+
         if (player == null || !player.gameObject.activeInHierarchy)
         {
             SetAnimationState(false, false);
@@ -107,5 +156,14 @@ public class RobotBoss : MonoBehaviour
 
         animator.SetBool(isWalkingParam, isWalking);
         animator.SetBool(isShootingParam, isShooting);
+    }
+
+    private void SetCollidersEnabled(bool activo)
+    {
+        for (int i = 0; i < robotColliders.Count; i++)
+        {
+            if (robotColliders[i] != null)
+                robotColliders[i].enabled = activo;
+        }
     }
 }

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4208207986327718154}
   - component: {fileID: 3834724583875296203}
   - component: {fileID: 1713151544186819435}
+  - component: {fileID: 3163429029034632840}
   m_Layer: 0
   m_Name: Portal
   m_TagString: Untagged
@@ -89,6 +90,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 2.682126, z: 3}
   m_Center: {x: 0, y: 1.3401263, z: 0}
+--- !u!114 &3163429029034632840
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429193055298370463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98e5f937d5973974290366cf35330e0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OleadaTank
+  tanquePrefab: {fileID: 4749896314745021722, guid: 3b32133c441577246849aab63b44ff69, type: 3}
+  puntoSpawn: {fileID: 0}
+  limiteTotalTanques: 20
+  intervaloClonado: 6
+  retrasoInicialMin: 0.5
+  retrasoInicialMax: 3
+  apagarPortalAlTerminar: 0
 --- !u!1 &1679580290956673373
 GameObject:
   m_ObjectHideFlags: 0
