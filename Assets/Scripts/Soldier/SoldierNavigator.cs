@@ -75,13 +75,23 @@ public class SoldierNavigator : MonoBehaviour
         StartCoroutine(FireRoutine()); 
     }
 
+    // Seguridad extra: si el script se desactiva por cualquier motivo, para todas las corrutinas
+    void OnDisable()
+    {
+        StopAllCoroutines();
+    }
+
     //Para que dispare seguidamente
     IEnumerator FireRoutine()
-    {   //Pongo un bucle infinito
-        while (_player)
+    {   
+        // Mientras exista el jugador y el soldado siga vivo
+        while (_player && (_soldierHealth == null || !_soldierHealth.IsDead()))
         {
             //Primero espera 2 seg, para que no comience la partida disparando
             yield return new WaitForSeconds(_fireRate);
+
+            // Si murió durante la espera, corta el bucle y no dispara
+            if (_soldierHealth != null && _soldierHealth.IsDead()) yield break;
 
             //Esto es para saber si tiene que disparar o no 
             //Cuando no haya jugador, esté huyendo o saltando, no dispara
@@ -108,8 +118,9 @@ public class SoldierNavigator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {   
-        //Si no hay jugador ni NavMesh, no se mueve
-        if (!_player || _navMeshAgent==null) return;
+
+        //Si no hay jugador, no hay NavMesh o el soldado está muerto, no se mueve
+        if (!_player || _navMeshAgent == null || (_soldierHealth != null && _soldierHealth.IsDead())) return;
 
         //Si llega a un objeto con NavMeshLink, pasa de jump -> in_air -> land
         if (_navMeshAgent.isOnOffMeshLink && !_isJumping)
@@ -238,7 +249,7 @@ public class SoldierNavigator : MonoBehaviour
 
         else
         {
-           // Estado: idlecomo en Unity
+           // Estado: idle como en Unity
             _navMeshAgent.isStopped = true;
             if (_animator != null)
             {
@@ -247,6 +258,7 @@ public class SoldierNavigator : MonoBehaviour
             }
         }
     }
+
 
     IEnumerator JumpAcrossLink()
     {

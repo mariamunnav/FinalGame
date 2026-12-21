@@ -3975,6 +3975,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
+      propertyPath: _livesBar.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
       propertyPath: '_livesBar.Array.data[0]'
       value: 
       objectReference: {fileID: 950185360}
