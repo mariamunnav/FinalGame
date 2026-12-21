@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Barrel : MonoBehaviour
 {
-    [SerializeField] float _damage = 1f;
+    [SerializeField] int _damage = 1;
     [SerializeField] float _lifeTime = 8f;
     [SerializeField] float _rollSpeed = 6f;     // Velocidad de giro (radianes/s)
     [SerializeField] float _initialPush = 4f;   // Empujón inicial para que arranque
@@ -32,9 +32,19 @@ public class Barrel : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("Player"))
+       if (collision.gameObject.CompareTag("Player"))
         {
-            Debug.Log("¡Barril golpeó al jugador! -" + _damage + " vida");
+            PlayerHealth health = collision.gameObject.GetComponentInParent<PlayerHealth>();
+            if (health != null)
+            {
+                health.TakeDamage(_damage);
+                Debug.Log("¡Barril golpeó al jugador! -" + _damage + " vida");
+            }
+            else
+            {
+                Debug.LogWarning("El objeto con tag 'Player' no tiene PlayerHealth.");
+            }
+
             Destroy(gameObject);
         }
     }
