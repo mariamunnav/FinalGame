@@ -79,6 +79,9 @@ public class SoldierHealth : MonoBehaviour
         Animator anim = GetComponent<Animator>();
         if (anim != null)
         {
+            anim.SetBool("isRunningAway", false);
+            anim.SetBool("isWalking", false);
+            anim.SetBool("isInteracting", false);
             anim.SetTrigger("dieTrigger");
         }
 
@@ -86,7 +89,10 @@ public class SoldierHealth : MonoBehaviour
         SoldierNavigator nav = GetComponent<SoldierNavigator>();
         if (nav != null) nav.enabled = false;
         UnityEngine.AI.NavMeshAgent agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
-        if (agent != null) agent.enabled = false;
+        if (agent != null){
+            agent.isStopped = true;
+            agent.enabled = false;
+        } 
 
         //Desactivo el collider para que las balas no caigan
         Collider col = GetComponent<Collider>();
