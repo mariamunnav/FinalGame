@@ -2412,7 +2412,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd9eaab579a20754282743910d0a4e3b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreBoardManager
-  scoreBoardTextPot: {fileID: 0}
+  scoreBoardTextPot: {fileID: 1475201390}
   scoreBoardTextCoin: {fileID: 0}
 --- !u!4 &422923245 stripped
 Transform:
@@ -7062,6 +7062,50 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+--- !u!114 &1475201387 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2624345878410769524, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+  m_PrefabInstance: {fileID: 1475201386}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1475201388 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5050055239500600455, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+  m_PrefabInstance: {fileID: 1475201386}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1475201389 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5716124770155618725, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+  m_PrefabInstance: {fileID: 1475201386}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!114 &1475201390 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4568068137633328654, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+  m_PrefabInstance: {fileID: 1475201386}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &1475704122
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10689,6 +10733,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
+      propertyPath: _livesBar.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
+      propertyPath: '_livesBar.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1475201389}
+    - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
+      propertyPath: '_livesBar.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1475201388}
+    - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
+      propertyPath: '_livesBar.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1475201387}
     - target: {fileID: 6407843169310736104, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.99
