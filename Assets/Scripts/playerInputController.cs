@@ -129,8 +129,11 @@ public class PlayerInputController : MonoBehaviour
     private void UpdateMousePosInWorld()
     {
         Ray ray = Camera.main.ScreenPointToRay(mousePos);
-        Physics.Raycast(ray, out _hitMouse, 1000, _clickableLayers);
-        _lookAtPos = new Vector3(_hitMouse.point.x, this.transform.position.y, _hitMouse.point.z);
+       if (Physics.Raycast(ray, out _hitMouse, 1000, _clickableLayers))
+        {
+            Debug.Log("El ratón choca con: " + _hitMouse.collider.name + " en " + _hitMouse.point);
+            _lookAtPos = new Vector3(_hitMouse.point.x, this.transform.position.y, _hitMouse.point.z);
+        }
     }
 
     private void Fire()

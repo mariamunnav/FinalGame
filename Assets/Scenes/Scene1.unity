@@ -10873,6 +10873,78 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 4588943035680821241, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4588943035680821241, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4588943035680821241, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4588943035680821241, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4588943035680821241, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4588943035680821241, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414618929917397716, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414618929917397716, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414618929917397716, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414618929917397716, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414618929917397716, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5414618929917397716, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553103866365775555, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553103866365775555, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553103866365775555, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553103866365775555, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553103866365775555, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7553103866365775555, guid: 914e07c12c05b8045b196b824c1508bf, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10931,14 +11003,6 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
-      propertyPath: _lives
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
-      propertyPath: _livesBar.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2672958568367355699, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
       propertyPath: '_livesBar.Array.data[0]'
       value: 
       objectReference: {fileID: 179020102}
@@ -10950,14 +11014,6 @@ PrefabInstance:
       propertyPath: '_livesBar.Array.data[2]'
       value: 
       objectReference: {fileID: 540040230}
-    - target: {fileID: 3034592289950153637, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
-      propertyPath: m_DefaultActionMap
-      value: df70fa95-8a34-4494-b137-73ab6b9c7d37
-      objectReference: {fileID: 0}
-    - target: {fileID: 6682009803859453593, guid: b107cbaed4d534b488d69dfc5e3a0695, type: 3}
-      propertyPath: _model
-      value: 
-      objectReference: {fileID: 2068376989}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

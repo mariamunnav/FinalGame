@@ -8,13 +8,13 @@ public class EnemyNPCNavigator : MonoBehaviour
     private Animator _animator;
     [SerializeField] private PlayerInputController _player;
 
-    [Header("Umbrales de Distancia (Práctica 2.3)")]
-    [SerializeField] private float _detectionRadius = 10f;    // [umbral_detección]
-    [SerializeField] private float _interactionRadius = 2.5f; // [umbral_interacción]
+    [Header("Umbrales de Distancia")]
+    [SerializeField] private float _detectionRadius = 10f; 
+    [SerializeField] private float _interactionRadius = 2.5f;
 
     [Header("Configuración de Grito y Huida")]
-    [SerializeField] private float _screamDuration = 2.0f;    // Duración de la animación de gritar
-    [SerializeField] private float _fleeDistance = 12.0f;     // Distancia a la que huye tras gritar
+    [SerializeField] private float _screamDuration = 2.0f; 
+    [SerializeField] private float _fleeDistance = 12.0f; 
 
     private bool _isScreaming = false;
     private bool _hasScreamed = false;
