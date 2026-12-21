@@ -35,6 +35,7 @@ public class Barrel : MonoBehaviour
         if (collision.gameObject.CompareTag("Player"))
         {
             Debug.Log("¡Barril golpeó al jugador! -" + _damage + " vida");
+            
             Destroy(gameObject);
         }
     }
