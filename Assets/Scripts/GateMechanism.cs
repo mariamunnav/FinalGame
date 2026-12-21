@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Mechanism : MonoBehaviour
+public class GateMechanism : MonoBehaviour
 {
     bool _activated;
 
