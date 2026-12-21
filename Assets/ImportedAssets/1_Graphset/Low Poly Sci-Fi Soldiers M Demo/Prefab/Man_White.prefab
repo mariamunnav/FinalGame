@@ -49,6 +49,18 @@ PrefabInstance:
       value: -4.534
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -66,15 +78,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -664,6 +676,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0.8487236
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 03f482d30da3b454381adde5a9e7f7d9, type: 2}
     - target: {fileID: 5866666021909216657, guid: ab842c5fa87bda746a340e7315d813f4, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 0

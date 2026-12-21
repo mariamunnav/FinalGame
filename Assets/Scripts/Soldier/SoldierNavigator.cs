@@ -15,8 +15,8 @@ public class SoldierNavigator : MonoBehaviour
     //Para controlar la salud del enemigo
     private SoldierHealth _soldierHealth;
    
-    //Voy a poner q dispare cada 2 seg
-    [SerializeField] private float _fireRate = 2f;
+    //Voy a poner q dispare cada x seg
+    [SerializeField] private float _fireRate = 1f;
     //Indico que bala dispara y desde donde
     [SerializeField] private GameObject _rocketPrefab;
     [SerializeField] private Transform _rocketSpawnPoint;
@@ -170,7 +170,7 @@ public class SoldierNavigator : MonoBehaviour
             float distAfterFlee = Vector3.Distance(transform.position, _player.transform.position);
             if (distAfterFlee <= _interactionRange)
             {
-                //Comrpueba donde está el jugador mirándole directamente
+                //Comprueba donde está el jugador mirándole directamente
                 Vector3 lookPos = new Vector3(_player.transform.position.x, transform.position.y, _player.transform.position.z);
                 transform.LookAt(lookPos);
                 //Le dispara pero sin ir a por él
