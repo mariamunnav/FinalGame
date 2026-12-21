@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class TankEnemy : MonoBehaviour
 {
@@ -56,6 +57,7 @@ public class TankEnemy : MonoBehaviour
     private int leftTexId = -1;
     private int rightTexId = -1;
 
+    private NavMeshAgent agent;
     private float cooldownTimer;
     private float previousYaw;
     private Vector3 barrelInitialLocalPos;
@@ -63,6 +65,18 @@ public class TankEnemy : MonoBehaviour
 
     private void Awake()
     {
+        agent = GetComponent<NavMeshAgent>();
+        if (agent != null)
+        {
+            agent.speed = moveSpeed;
+            agent.angularSpeed = turnSpeed;
+            agent.stoppingDistance = stopDistance;
+            // Controlamos la rotación manualmente para respetar hullYawOffset
+            agent.updateRotation = false;
+        }
+
+        // Con NavMeshAgent, todos los Rigidbodies (incluido el padre) deben ser kinemáticos
+        // para que las físicas no peleen con la navegación.
         if (makeChildRigidbodiesKinematic)
         {
             foreach (Rigidbody rb in GetComponentsInChildren<Rigidbody>(true))
@@ -108,6 +122,14 @@ public class TankEnemy : MonoBehaviour
     private void Start()
     {
         FindPlayerIfMissing();
+        // Engancha el tanque al NavMesh más cercano si nació ligeramente fuera o hundido
+        if (agent != null && !agent.isOnNavMesh)
+        {
+            if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 5f, NavMesh.AllAreas))
+            {
+                agent.Warp(hit.position);
+            }
+        }
     }
 
     private void Update()
@@ -127,25 +149,26 @@ public class TankEnemy : MonoBehaviour
 
         cooldownTimer -= Time.deltaTime;
 
-        // 2. Movimiento y giro del chasis hacia el jugador (se detiene a stopDistance = 10)
         Vector3 toTarget = target.position - transform.position;
         toTarget.y = 0f;
         float distanceToTarget = toTarget.magnitude;
 
+        // 2. Movimiento con NavMeshAgent y rotación del chasis
         float forwardMoved = 0f;
-        if (distanceToTarget > stopDistance && toTarget.sqrMagnitude > 0.01f)
-        {
-            Vector3 desiredDir = toTarget.normalized;
-            Quaternion desiredHullRot = Quaternion.LookRotation(desiredDir) * Quaternion.Euler(0f, hullYawOffset, 0f);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredHullRot, turnSpeed * Time.deltaTime);
 
-            float angleToPlayer = Quaternion.Angle(transform.rotation, desiredHullRot);
-            if (angleToPlayer <= 60f)
+        if (agent != null && agent.isOnNavMesh)
+        {
+            Debug.Log($"OnNavMesh: {agent.isOnNavMesh} | Dist: {distanceToTarget:F1} | StopDist: {agent.stoppingDistance} | Path: {agent.pathStatus} | Vel: {agent.velocity.magnitude:F2}");
+            agent.SetDestination(target.position);
+
+            Vector3 velocity = agent.velocity;
+            velocity.y = 0f;
+
+            if (velocity.sqrMagnitude > 0.05f)
             {
-                Vector3 hullForward = Quaternion.Euler(0f, -hullYawOffset, 0f) * transform.forward;
-                float step = Mathf.Min(moveSpeed * Time.deltaTime, distanceToTarget - stopDistance);
-                transform.position += hullForward * step;
-                forwardMoved = step;
+                Quaternion desiredHullRot = Quaternion.LookRotation(velocity.normalized) * Quaternion.Euler(0f, hullYawOffset, 0f);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredHullRot, turnSpeed * Time.deltaTime);
+                forwardMoved = velocity.magnitude * Time.deltaTime;
             }
         }
 

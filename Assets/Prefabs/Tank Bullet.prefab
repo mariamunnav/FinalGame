@@ -149,7 +149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TankProjectile
   speed: 22
   lifeTime: 4
-  damage: 15
+  damage: 1
   impactEffectPrefab: {fileID: 0}
 --- !u!33 &5136107837683432129
 MeshFilter:

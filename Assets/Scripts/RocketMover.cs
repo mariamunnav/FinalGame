@@ -27,6 +27,7 @@ public class RocketMover : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        Debug.Log($"Rocket chocó con: {other.name} | isTrigger: {other.isTrigger} | Tag: {other.tag}");
         if(_hasHit) return;
 
         // Ignora otros triggers (como el GroundTrigger de los pies del Player)
@@ -45,6 +46,14 @@ public class RocketMover : MonoBehaviour
                     _hasHit=true;
                     Destroy(gameObject);
                 } 
+                CanvaHealthTank tank = other.GetComponentInParent<CanvaHealthTank>();
+                if (tank != null)
+                {
+                    tank.TakeDamage(damage); // Si el método en CanvaHealthTank se llama distinto, usa ese nombre
+                    _hasHit = true;
+                    Destroy(gameObject);
+                    return;
+                }
             }
         }
         else if (other.CompareTag("Player"))

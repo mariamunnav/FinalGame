@@ -50,8 +50,12 @@ public class TankProyectile : MonoBehaviour
 
         if (other.CompareTag("Player"))
         {
-            Debug.Log($"Impacto al jugador (-{damage} vida)");
-            // Aquí conectarás el daño real cuando tengas tu script de vida
+           PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(damage);
+                Debug.Log($"Impacto al jugador (-{damage} vida)");
+            }
         }
 
         if (impactEffectPrefab != null)
