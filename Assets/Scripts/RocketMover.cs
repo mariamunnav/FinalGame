@@ -37,35 +37,23 @@ public class RocketMover : MonoBehaviour
 
         if (_fromPlayer)
         {
-            if (other.CompareTag("Enemy"))
-            {
-                SoldierHealth soldier = other.GetComponentInParent<SoldierHealth>();
+            SoldierHealth soldier = other.GetComponentInParent<SoldierHealth>();
                 if (soldier != null)
                 {
                     soldier.TakeDamage(damage);
-                    _hasHit=true;
+                    _hasHit = true;
                     Destroy(gameObject);
-                } 
-                CanvaHealthTank tank = other.GetComponentInParent<CanvaHealthTank>();
-                if (tank != null)
+                    return;
+                }
+
+                BossHealth boss = other.GetComponentInParent<BossHealth>();
+                if (boss != null)
                 {
-                    tank.TakeDamage(damage); // Si el método en CanvaHealthTank se llama distinto, usa ese nombre
+                    boss.TakeDamage(damage);
                     _hasHit = true;
                     Destroy(gameObject);
                     return;
                 }
             }
-        }
-        else if (other.CompareTag("Player"))
-        {
-            PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
-            if (health != null)
-            {
-                health.TakeDamage(_damageToPlayer);
-                _hasHit=true;
-                Destroy(gameObject);
-                
-            } 
-        }
     }
 }

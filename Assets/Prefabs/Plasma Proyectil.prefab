@@ -241,7 +241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlasmaProjectile
   speed: 20
   lifeTime: 4
-  damage: 10
+  damage: 1
 --- !u!54 &3630623592224047482
 Rigidbody:
   m_ObjectHideFlags: 0
