@@ -5,7 +5,7 @@ using System.Collections;
 public class EnemyNavigator : MonoBehaviour
 {
     private NavMeshAgent _navMeshAgent;
-    [SerializeField]private PlayerInputController _player;
+    [SerializeField]private PlayerControler _player;
     [SerializeField] private GameObject  _rocketPrefab; 
     [SerializeField] Transform _rocketSpawnPoint;
     [SerializeField]float _fireRate,_detectionRadius = 10f;
@@ -19,7 +19,7 @@ public class EnemyNavigator : MonoBehaviour
     }
    void Start()
     {
-        _player = FindAnyObjectByType<PlayerInputController>();//para seguir
+        _player = FindAnyObjectByType<PlayerControler>();//para seguir
         //al jugador tengo que traerlo primero. Nos podemos traer a cualquier jugador
         //a partir de cualquier script que esté asignado. Cuidado porque el script loo 
         //pueden tener varios objetos, intentar elegir scripts que estén asociados a 
