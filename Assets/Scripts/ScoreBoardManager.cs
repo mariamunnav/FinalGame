@@ -42,4 +42,10 @@ public class ScoreBoardManager : MonoBehaviour
         if (scoreBoardTextPot) scoreBoardTextPot.text = "x" + scorePot.ToString();
         if (scoreBoardTextCoin) scoreBoardTextCoin.text = "x" + scoreCoin.ToString();
     }
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void InitStatic()
+    {
+        savedScorePot = 0;
+        savedScoreCoin = 0;
+    }
 }

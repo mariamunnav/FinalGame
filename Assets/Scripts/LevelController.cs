@@ -10,8 +10,11 @@ public class LevelController : MonoBehaviour
     //[SerializeField] int _killsNeeded = 0;           // enemigos a eliminar (0 = no se exige)
     [SerializeField] bool _requireMechanism = false; // punto extra: mecanismo
     [SerializeField] GameObject _mechanism; // el objeto mecanismo de la escena
+    [SerializeField] bool _requireBoss = false;
     int _gasoline, _kills;
     bool _mechanismDone;
+    
+    bool _bossDefeated;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -54,12 +57,12 @@ public class LevelController : MonoBehaviour
     }
 
 
-    /*public void AddKill()
+    public void BossDefeated()
     {
-        _kills++;
-        Debug.Log($"Enemigos: {_kills}/{_killsNeeded}");
+        _bossDefeated = true;
+        Debug.Log("¡Boss derrotado!");
         CheckGate();
-    }*/
+    }
 
     public void MechanismActivated()
     {
@@ -72,9 +75,10 @@ public class LevelController : MonoBehaviour
         bool potionsOk = _gasoline >= _gasolineNeeded;
         //bool killsOk = _kills >= _killsNeeded; // con 0 siempre es true
         bool mechanismOk = !_requireMechanism || _mechanismDone;
+        bool bossOk = !_requireBoss || _bossDefeated;
 
         //if (coinsOk && killsOk && mechanismOk && _gate) _gate.SetActive(true);
-        if (potionsOk && mechanismOk && _gate)
+        if (potionsOk && mechanismOk && bossOk && _gate)
         {
             _gate.SetActive(true);
             if (_mechanism) Destroy(_mechanism); // el mecanismo desaparece al abrirse la puerta

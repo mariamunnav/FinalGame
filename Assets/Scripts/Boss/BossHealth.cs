@@ -59,6 +59,9 @@ public class BossHealth : MonoBehaviour
         Collider col = GetComponent<Collider>();
         if (col != null) col.enabled = false;
 
+        LevelController levelController = FindAnyObjectByType<LevelController>();
+        if (levelController != null) levelController.BossDefeated();
+            
         Destroy(gameObject, 2f);
     }
 }
