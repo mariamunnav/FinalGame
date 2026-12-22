@@ -3202,6 +3202,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Robot Boss
       objectReference: {fileID: 0}
+    - target: {fileID: 7040435742504177243, guid: 84dd61c2005644949b05867fd41e8117, type: 3}
+      propertyPath: _maxValue
+      value: 2500
+      objectReference: {fileID: 0}
+    - target: {fileID: 7582688597769172901, guid: 84dd61c2005644949b05867fd41e8117, type: 3}
+      propertyPath: _maxHealth
+      value: 2500
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
